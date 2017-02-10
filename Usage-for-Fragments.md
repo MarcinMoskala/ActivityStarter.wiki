@@ -1,6 +1,6 @@
 Usage for Fragments are pretty the same as [Activities](Usage for Activities) with following differences:
- * There is no method for Fragment start generation. Only newInstance, which is standard way to provide Fragment intent.
- * Arguments also need to be filled, but there is no onCreate method. In standard way it is those then in onCreateView like in following code:
+ * In generated class, there is no method for Fragments start. Only newInstance, which is standard way to provide Fragment intent.
+ * Arguments also need to be filled, but there is no onCreate method. In standard way it done on onCreateView, like in following code:
 
 ```java
 public class TabbedPlaceholderFragment extends Fragment {
@@ -19,4 +19,4 @@ public class TabbedPlaceholderFragment extends Fragment {
 }
 ```
 
-It also can be made in BaseFragment.
+It also can be done in BaseFragment.
