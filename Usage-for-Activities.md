@@ -1,4 +1,4 @@
-Fully functional example of Java and Kotlin Android applications are [here](sample). There are simple and tested.
+Fully functional example of Java and Kotlin Android applications are [here](/sample). There are simple and tested.
 
 Simplest example for Activity usage is just by adding @MakeActivityStarter before class. It is used when there is no arguments we would like to provide, and we want to have starter for starting this Activity:
 
