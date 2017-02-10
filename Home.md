@@ -1,0 +1,16 @@
+Android Library that provide simpler way to start the Activities with multiple arguments.
+
+Field and method binding for Android Activity arguments, which uses annotation processing to generate boilerplate code for you, and:
+ * Eliminate all putExtra and getXXXExtra methods.
+ * Allows you to forget about all keys that were used to pass agruments.
+ * Support flags and Intent provide.
+
+This is documentation that should help in any aspect of library usage. You can find here:
+[Introdution]
+[Installation]
+[Usage for Activities]
+[Usage for Fragments]
+[Usage for Services]
+[Usage for BroadcastReceiver]
+[How does it really work?]
+[Contribution]
