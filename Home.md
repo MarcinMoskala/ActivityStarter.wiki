@@ -6,11 +6,11 @@ Field and method binding for Android Activity arguments, which uses annotation p
  * Support flags and Intent provide.
 
 This is documentation that should help in any aspect of library usage. You can find here:
-[Introdution](Introdution)
-[Installation]
-[Usage for Activities]
-[Usage for Fragments]
-[Usage for Services]
-[Usage for BroadcastReceiver]
-[How does it really work?]
-[Contribution]
+* [Introdution](Introdution)
+* [Installation](Installation)
+* [Usage for Activities](Usage for Activities)
+* [Usage for Fragments](Usage for Fragments)
+* [Usage for Services](Usage for Services)
+* [Usage for BroadcastReceiver](Usage for BroadcastReceiver)
+* [How does it really work?](How does it really work?)
+* [Contribution](Contribution)
