@@ -12,9 +12,9 @@ public class NotificationPublisher extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         ActivityStarter.fill(this, intent);
-        // ...
+        //... Example: Log.i("SomeService", "Id: " + id);
     }
 }
 ```
 
-It also can be done in BaseService.
+It also can be done in BaseBroadcastReceiver.
