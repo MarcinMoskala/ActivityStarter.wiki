@@ -1,0 +1,20 @@
+Usage for BroadcastReceiver is pretty the same as [Activities](Usage for Activities) with following differences:
+ * In generated class, there is no method for BroadcastReceiver start. Only getIntent, which is standard way to provide BroadcastReceiver intent.
+ * Arguments also need to be filled, but there is no onCreate method. In standard way it done on onReceive. Also there needs to be provided both BroadcastReceiver instance and intent, like in following code:
+
+```java
+public class NotificationPublisher extends BroadcastReceiver {
+
+    @Arg int id;
+
+    public NotificationPublisher() {}
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        ActivityStarter.fill(this, intent);
+        // ...
+    }
+}
+```
+
+It also can be done in BaseService.
