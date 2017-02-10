@@ -12,6 +12,6 @@ This is documentation that should help in any aspect of library usage. You can f
 * [Usage for Fragments](Usage for Fragments)
 * [Usage for Services](Usage for Services)
 * [Usage for BroadcastReceiver](Usage for BroadcastReceiver)
-* [@Optional usage](@Optional usage)
+* [@Optional annotation usage](@Optional annotation)
 * [How does it really work?](How does it really work?)
 * [Contribution](Contribution)
