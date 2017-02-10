@@ -9,7 +9,7 @@ Here are few examples of code and what is generated from it. For:
 public class MainActivity extends Activity {}
 ```
 
-it will be generated:
+Will be generated:
 
 ```java
 public final class MainActivityStarter {
@@ -35,9 +35,7 @@ public final class MainActivityStarter {
 }
 ```
 
-Activities are quite heavy because of 3 possible starters. 
-
-For: 
+Activities are quite heavy because of 3 possible starters. For: 
 
 ```java
 @MakeActivityStarter
@@ -53,7 +51,7 @@ public class SomeService extends Service {
 }
 ```
 
-It will be generated:
+Will be generated:
 
 ```java
 public final class SomeServiceStarter {
@@ -83,7 +81,7 @@ public class MainFragment extends Fragment {
 }
 ```
 
-Will generate:
+Will be generated:
 
 ```java
 public final class MainFragmentStarter {
