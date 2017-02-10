@@ -1,4 +1,4 @@
-Usage for Services are pretty the same as [Activities](Usage for Activities) with following differences:
+Usage for Services is pretty the same as [Activities](Usage for Activities) with following differences:
  * In generated class, there is no method for Service start. Only getIntent, which is standard way to provide Service intent.
  * Arguments also need to be filled, but there is no onCreate method. In standard way it is done in onStartCommand, like in following code:
 
