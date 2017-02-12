@@ -12,18 +12,7 @@ public class MainActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        ActivityStarter.start(this); // This can be located in BaseActivity, one for all activities
-
-        //...
     }
-
-    // This also can be located in BaseActivity. We add it if we want to save arguments state in case of rotation etc.
-    @Override
-    protected void onSaveInstanceState(Bundle outState) { 
-        super.onSaveInstanceState(outState);
-        ActivityStarter.save(this, outState);
-    }
-}
 ```
 
 is in fact equivalent of:
@@ -76,6 +65,25 @@ public class MainActivity extends BaseActivity {
         outState.putInt(ID_KEY, id);
         outState.putChar(GRADE_KEY, grade);
         outState.putBoolean(PASSING_KEY, passing);
+    }
+}
+```
+
+supposing, that we inclide in BaseActivity: (one for all classes)
+
+```java
+public class BaseActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        ActivityStarter.fill(this, savedInstanceState);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        ActivityStarter.save(this, outState);
     }
 }
 ```
