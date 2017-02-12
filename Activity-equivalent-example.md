@@ -15,6 +15,25 @@ public class MainActivity extends BaseActivity {
     }
 ```
 
+supposing, that we inclide in BaseActivity: (one for all classes)
+
+```java
+public class BaseActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        ActivityStarter.fill(this, savedInstanceState);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        ActivityStarter.save(this, outState);
+    }
+}
+```
+
 is in fact equivalent of:
 
 ```java
@@ -65,25 +84,6 @@ public class MainActivity extends BaseActivity {
         outState.putInt(ID_KEY, id);
         outState.putChar(GRADE_KEY, grade);
         outState.putBoolean(PASSING_KEY, passing);
-    }
-}
-```
-
-supposing, that we inclide in BaseActivity: (one for all classes)
-
-```java
-public class BaseActivity extends AppCompatActivity {
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        ActivityStarter.fill(this, savedInstanceState);
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        ActivityStarter.save(this, outState);
     }
 }
 ```
