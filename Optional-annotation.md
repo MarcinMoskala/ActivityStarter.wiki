@@ -27,5 +27,5 @@ The possible usages will be only:
 ```java
 MainActivityStarter.start(context)
 MainActivityStarter.start(context, name)
-MainActivityStarter.start(context, surname)
+MainActivityStarter.start(context, name, surname)
 ```
