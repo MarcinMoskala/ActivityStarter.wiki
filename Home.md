@@ -12,7 +12,7 @@ This is documentation that should help in any aspect of library usage. You can f
 * [Usage for Fragments](Usage for Fragments)
 * [Usage for Services](Usage for Services)
 * [Usage for BroadcastReceiver](Usage for BroadcastReceiver)
-* [Custom keys](Usage of custom keys)
+* [Usage of custom keys](Usage of custom keys)
 * [Optional annotation usage](Optional annotation)
 * [NonSavable annotation usage](NonSavable annotation)
 * [How does it really work?](How does it really work?)
