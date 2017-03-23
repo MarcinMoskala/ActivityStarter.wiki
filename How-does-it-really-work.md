@@ -170,9 +170,13 @@ public final class MainActivityStarter {
         context.startActivity(intent);
     }
 }
+```
+
+Note, that is a possibility to save Activity, and when it is used then each saved argument will be read during restore. If save method won't be used then arguments will be taken from intent like Activity arguments.
 
 To use it, there must be saved method called in onSaveInstanceState Activity function:
-```
+
+```java
 public class BaseActivity extends AppCompatActivity {
 
     @Override
@@ -188,5 +192,3 @@ public class BaseActivity extends AppCompatActivity {
     }
 }
 ```
-
-Note, that is a possibility to save Activity, and when it is used then each saved argument will be read during restore. If save method won't be used then arguments will be taken from intent like Activity arguments. 
