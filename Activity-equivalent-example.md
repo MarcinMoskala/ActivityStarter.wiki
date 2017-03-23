@@ -13,6 +13,8 @@ public class MainActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
     }
+
+}
 ```
 
 supposing, that we inclide in BaseActivity: (one for all classes)
@@ -39,17 +41,28 @@ is in fact equivalent of:
 ```java
 public class MainActivity extends BaseActivity {
 
-    private static String NAME_KEY = "nameArg";
-    private static String ID_KEY = "idArg";
-    private static String GRADE_KEY = "gradeArg";
-    private static String PASSING_KEY = "passingArg";
+    private static String NAME_KEY = "com.example.activitystarter.nameStarterKey";
+    private static String ID_KEY = "com.example.activitystarter.idStarterKey";
+    private static String GRADE_KEY = "com.example.activitystarter.gradeStarterKey";
+    private static String PASSING_KEY = "com.example.activitystarter.passingStarterKey";
 
-    public static void start(Context context, String name, int id, char grade, boolean passing) {
+    public static Intent getIntent(Context context, String name, int id, char grade, boolean passing) {
         Intent intent = new Intent(context, MainActivity.class);
         intent.putExtra(NAME_KEY, name);
         intent.putExtra(ID_KEY, id);
         intent.putExtra(GRADE_KEY, grade);
         intent.putExtra(PASSING_KEY, passing);
+        return intent;
+    }
+
+    public static void start(Context context, String name, int id, char grade, boolean passing) {
+        Intent intent = getIntent(context, name, id, grade, passing);
+        context.startActivity(intent);
+    }
+
+    public static void startWithFlags(Context context, String name, int id, char grade, boolean passing, int flags) {
+        Intent intent = getIntent(context, name, id, grade, passing);
+        intent.addFlags(flags);
         context.startActivity(intent);
     }
 
@@ -63,17 +76,29 @@ public class MainActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        if(savedInstanceState == null) {
-            Intent intent = getIntent();
-            name = intent.getStringExtra(NAME_KEY);
-            id = intent.getIntExtra(ID_KEY, -1);
-            grade = intent.getCharExtra(GRADE_KEY, 'a');
-            passing = intent.getBooleanExtra(PASSING_KEY, false);
+        if (savedInstanceState != null && savedInstanceState.containsKey(NAME_KEY)) {
+            activity.name = savedInstanceState.getString(NAME_KEY);
         } else {
-            name = savedInstanceState.getString(NAME_KEY);
-            id = savedInstanceState.getInt(ID_KEY, -1);
-            grade = savedInstanceState.getChar(GRADE_KEY, 'a');
-            passing = savedInstanceState.getBoolean(PASSING_KEY, false);
+            if (intent.hasExtra(NAME_KEY))
+                activity.name = intent.getStringExtra(NAME_KEY);
+        }
+        if (savedInstanceState != null && savedInstanceState.containsKey(ID_KEY)) {
+            activity.id = savedInstanceState.getInt(ID_KEY, -1);
+        } else {
+            if (intent.hasExtra(ID_KEY))
+                activity.id = intent.getIntExtra(ID_KEY, -1);
+        }
+        if (savedInstanceState != null && savedInstanceState.containsKey(GRADE_KEY)) {
+            activity.grade = savedInstanceState.getChar(GRADE_KEY, 'a');
+        } else {
+            if (intent.hasExtra(GRADE_KEY))
+                activity.grade = intent.getCharExtra(GRADE_KEY, 'a');
+        }
+        if (savedInstanceState != null && savedInstanceState.containsKey(PASSING_KEY)) {
+            activity.passing = savedInstanceState.getBoolean(PASSING_KEY, false);
+        } else {
+            if (intent.hasExtra(PASSING_KEY))
+                activity.passing = intent.getBooleanExtra(PASSING_KEY, false);
         }
     }
 
