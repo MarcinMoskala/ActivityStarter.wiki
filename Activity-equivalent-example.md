@@ -83,16 +83,16 @@ public class MainActivity extends BaseActivity {
                 activity.name = intent.getStringExtra(NAME_KEY);
         }
         if (savedInstanceState != null && savedInstanceState.containsKey(ID_KEY)) {
-            activity.id = savedInstanceState.getInt(ID_KEY, -1);
+            activity.id = savedInstanceState.getInt(ID_KEY, 0);
         } else {
             if (intent.hasExtra(ID_KEY))
-                activity.id = intent.getIntExtra(ID_KEY, -1);
+                activity.id = intent.getIntExtra(ID_KEY, 0);
         }
         if (savedInstanceState != null && savedInstanceState.containsKey(GRADE_KEY)) {
-            activity.grade = savedInstanceState.getChar(GRADE_KEY, 'a');
+            activity.grade = savedInstanceState.getChar(GRADE_KEY, '\u0000');
         } else {
             if (intent.hasExtra(GRADE_KEY))
-                activity.grade = intent.getCharExtra(GRADE_KEY, 'a');
+                activity.grade = intent.getCharExtra(GRADE_KEY, '\u0000');
         }
         if (savedInstanceState != null && savedInstanceState.containsKey(PASSING_KEY)) {
             activity.passing = savedInstanceState.getBoolean(PASSING_KEY, false);
